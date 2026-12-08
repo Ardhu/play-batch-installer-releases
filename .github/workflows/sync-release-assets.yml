@@ -26,9 +26,16 @@ jobs:
           APK="$(ls -1 releases/PlayBatchInstaller-v*.apk | sort -V | tail -n 1)"
           SHA="${APK}.sha256"
           VER="$(basename "$APK" | sed -E 's/^PlayBatchInstaller-(v[0-9]+\.[0-9]+\.[0-9]+)\.apk$/\1/')"
-          echo "Syncing $APK ($VER) to GitHub Release $VER..."
+          SHA_HEX="$(sha256sum "$APK" | awk '{print $1}')"
+          echo "Syncing $APK ($VER, sha256=$SHA_HEX) to GitHub Release $VER..."
           if ! gh release view "$VER" >/dev/null 2>&1; then
-            gh release create "$VER" --title "Play Batch Installer $VER" --notes "Release $VER"
+            gh release create "$VER" --title "Play Batch Installer $VER" --notes "$(printf 'Play Batch Installer %s\n\nSHA-256: %s\n' "$VER" "$SHA_HEX")"
+          else
+            EXISTING_BODY="$(gh release view "$VER" --json body -q .body || true)"
+            if ! printf '%s' "$EXISTING_BODY" | grep -qi "$SHA_HEX"; then
+              UPDATED_BODY="$(printf '%s\n\nSHA-256: %s\n' "$EXISTING_BODY" "$SHA_HEX")"
+              gh release edit "$VER" --notes "$UPDATED_BODY"
+            fi
           fi
           if [[ -f "$SHA" ]]; then
             gh release upload "$VER" "$APK" "$SHA" --clobber

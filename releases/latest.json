@@ -1,7 +1,7 @@
 {
-  "versionCode": 21,
-  "versionName": "1.4.3",
-  "apkUrl": "https://github.com/Ardhu/play-batch-installer-releases/releases/download/v1.4.3/PlayBatchInstaller-v1.4.3.apk",
-  "sha256": "b06fcb5a0cbdbbec94ce2d22603f8b09b135b245f28a1db6a9acad17eed3b249",
-  "notes": "Play Batch Installer v1.4.3: Token-free public releases feed (Ardhu/play-batch-installer-releases) so outdated versions can always pull updates automatically, 4-tab layout (Downloader, Tester, App List, Setup), 9-step automated App Tester, 100% English offline Quick Guide, and unified Landscape A4 QA PDF report."
+  "versionCode": 22,
+  "versionName": "1.4.4",
+  "apkUrl": "https://github.com/Ardhu/play-batch-installer-releases/releases/download/v1.4.4/PlayBatchInstaller-v1.4.4.apk",
+  "sha256": "0ec46f9aa160441efc1261a19f754bc39e95a7040a97793d16548047a308562c",
+  "notes": "Play Batch Installer v1.4.4: Fixed SHA-256 verification for GitHub Releases (reads GitHub's native APK digest directly, sends Accept: application/octet-stream for .sha256 sidecars, rejects JSON metadata digests, and embeds the APK SHA-256 in release notes so outdated v1.3.x builds update cleanly in one tap)."
 }
